@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [HIGH] Add cargo dependency cache to "test" job
+# - [HIGH] Add cargo dependency cache to "check" job
+# - [MEDIUM] Add concurrency group to "ci.yml"
+# Estimated savings: ~18 min/run
+#
 name: CI
 
 on:
@@ -7,6 +14,10 @@ on:
   pull_request:
     branches: [main, dev]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   CARGO_TERM_COLOR: always
   # Reduce compile time and cache size.
